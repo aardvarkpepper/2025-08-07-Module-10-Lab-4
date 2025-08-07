@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { AuthContext } from "../contexts/contexts";
+import { AuthContext } from "../../contexts/contexts";
 
 const { logout } = useContext(AuthContext);
 

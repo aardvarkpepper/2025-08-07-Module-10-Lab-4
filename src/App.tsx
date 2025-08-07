@@ -1,10 +1,14 @@
 import { useState } from 'react';
 import { Routes, Route, Link, NavLink, useNavigate, useParams } from 'react-router-dom';
 import { MyComponent } from './components/MyComponent';
-import { BlogList } from './components/blog/BlogList';
-import { Blog } from './components/blog/Blog';
-import { LogIn } from './components/login/LogIn';
+import { BlogList } from './components/Blog_Components/BlogList';
+import { Blog } from './components/Blog_Components/Blog';
+import { LogIn } from './components/LogIn_Components/LogIn';
 import { AuthProvider } from './components/providers/AuthProvider';
+import { AdminPage } from './components/AdminPage/AdminPage';
+import { ConditionalLinks } from './components/ConditionalLinks/ConditionalLinks';
+import { ConditionalLogoutButton } from './components/ConditionalLogoutButton/ConditionalLogoutButton';
+import { LogInButton } from './components/LogIn_Components/LogInButton';
 
 /**
  * 
@@ -40,6 +44,8 @@ import { AuthProvider } from './components/providers/AuthProvider';
         <Route path="/profile?sort=name" element={<TestPage />} />
         <Route path="/users/:userId" element={<UserProfilePage />} />
  * 
+
+        A single AuthProvider must wrap to provide a single context to all wrapped components?  Can't use separate instantiations of AuthProvider to provide a single context, I think. 
  * 
  */
 
@@ -58,36 +64,39 @@ function App() {
   }
 
   return (
-    <div className={`${theme}`}>
-      <button onClick={toggleTheme}>Toggle {theme === 'dark' ? 'light' : 'dark'} mode</button>
+    <AuthProvider>
+      <div className={`${theme}`}>
+        <button onClick={toggleTheme}>Toggle {theme === 'dark' ? 'light' : 'dark'} mode</button>
 
-      <div>
-        <nav>
-          <ul>
-            {/* <li><Link to={{ pathname: '/profile', search: '?sort=name' }}>Test</Link></li> */}
-            <li><Link to="/">Home</Link></li>
-            <li><Link to="/login">Log In</Link></li>
-            <li><Link to="/blog">Blog List</Link></li>
-            <AuthProvider>
+        <div>
+          <nav>
+            <ul>
+              {/* <li><Link to={{ pathname: '/profile', search: '?sort=name' }}>Test</Link></li> */}
+              <li><Link to="/">Home</Link></li>
+              <li><Link to="/login">Log In</Link></li>
+              <li><Link to="/blog">Blog List</Link></li>
+              <ConditionalLinks />
 
-            </AuthProvider>
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+          <ConditionalLogoutButton />
+
+        </div>
+
+        <div>
+          ROUTES:
+        </div>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/admin" element={<AdminPage />} />
+          <Route path="/login" element={<LogInButton />} />
+          <Route path="/blog/*" element={<BlogList blogPosts={blogPosts} />} />
+          <Route path="/blog/:id" element={<Blog blogPosts={blogPosts} />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
 
       </div>
-
-      <div>
-        ROUTES:
-      </div>
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/login" element={<LogIn />} />
-        <Route path="/blog/*" element={<BlogList blogPosts={blogPosts} />} />
-        <Route path="/blog/:id" element={<Blog blogPosts={blogPosts} />} />
-        <Route path="*" element={<NotFoundPage />} />
-      </Routes>
-
-    </div>
+    </AuthProvider>
   )
 }
 
