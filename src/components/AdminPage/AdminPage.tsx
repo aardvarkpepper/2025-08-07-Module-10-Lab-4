@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { useContext, useEffect } from "react";
+import { useContext, useEffect, useState } from "react";
 import { AuthContext } from "../../contexts/contexts";
 
 /**
@@ -15,15 +15,28 @@ export const AdminPage = () => {
   const { isAuthenticated } = useContext(AuthContext);
   const navigate = useNavigate();
 
+  const [fade, setFade] = useState("");
+
+  const toggleFade = () => {
+    setFade(prev => prev === "fade" ? "" : "fade");
+  }
+
   useEffect(() => {
     if (!isAuthenticated) {
       navigate('/login');
     }
   },[isAuthenticated]);
 
+  useEffect (() => {
+    toggleFade();
+    return () => {
+      toggleFade();
+    }
+  },[])
+
   return (
     <div>
-      <div>
+      <div className = {`blogpost ${fade}`}>
         Welcome to the Admin Dashboard.
       </div>
     </div>

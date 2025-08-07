@@ -27,22 +27,24 @@ function App() {
       <div className={`${theme} outercontainer`}>
 
         {/* <div> */}
-          <div className='flexh ai-center jc-spacebetween'>
-            <button onClick={toggleTheme}>Toggle {theme === 'dark' ? 'light' : 'dark'} mode</button>
-            <nav className='flexh ai-center'>
-              <ul className='flexh'>
-                <li><Link to="/">Home</Link></li>
-                <li><Link to="/login">Log In</Link></li>
-                <li><Link to="/blog">Blog List</Link></li>
-                <ConditionalLinks />
-              </ul>
-              <ConditionalLogoutButton />
-            </nav>
-          </div>
-
-        <div>
-          ROUTES:
+        <div className='flexh ai-center jc-spacebetween'>
+          <button onClick={toggleTheme}>Toggle {theme === 'dark' ? 'light' : 'dark'} mode</button>
+          <nav className='flexh ai-center'>
+            <ul className='flexh'>
+              <li><Link to="/">Home</Link></li>
+              <li><Link to="/login">Log In</Link></li>
+              <li><Link to="/blog">Blog List</Link></li>
+              <ConditionalLinks />
+            </ul>
+            <ConditionalLogoutButton />
+          </nav>
         </div>
+        <div>
+          Note:  Fade in/out transition most visible when moving from blog post (not list, but individual post) to Admin Page.
+        </div>
+        <h2>
+          ROUTES:
+        </h2>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/admin" element={<AdminPage />} />
