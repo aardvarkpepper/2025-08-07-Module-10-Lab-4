@@ -1,4 +1,4 @@
-import { AuthProvider } from "../../providers/AuthProvider";
+import { AuthProvider } from "../providers/AuthProvider";
 import { LogInButton } from "./LogInButton";
 
 export const LogIn = () => {

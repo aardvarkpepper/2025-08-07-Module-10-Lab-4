@@ -1,6 +1,5 @@
 import { useCallback, useState, useMemo } from 'react';
-import { authorizedUsers } from '../lib/authorizedUsers';
-import { AuthContext } from '../contexts/contexts';
+import { AuthContext } from '../../contexts/contexts';
 
 export const AuthProvider = ({children}: React.PropsWithChildren) => {
 
@@ -27,12 +26,3 @@ export const AuthProvider = ({children}: React.PropsWithChildren) => {
     </AuthContext>
   )
 }
-
-/**
- * export const AuthContext = createContext<AuthContextType>({
-   isAuthenticated: false,
-   login: (text: string) => {},
-   logout: () => {}
- });
- 
- */
