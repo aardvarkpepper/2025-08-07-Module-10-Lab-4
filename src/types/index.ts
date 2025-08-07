@@ -1,3 +1,9 @@
+export interface AuthContextType {
+  isAuthenticated: boolean;
+  login: (text: string) => void;
+  logout: () => void;
+}
+
 export interface Blog {
   id: string;
   slug: string;

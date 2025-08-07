@@ -3,6 +3,7 @@ import { Routes, Route, Link, NavLink, useNavigate, useParams } from 'react-rout
 import { MyComponent } from './components/MyComponent';
 import { BlogList } from './components/blog/BlogList';
 import { Blog } from './components/blog/Blog';
+import { LogIn } from './components/login/LogIn';
 
 import { blogPosts } from './lib/posts';
 
