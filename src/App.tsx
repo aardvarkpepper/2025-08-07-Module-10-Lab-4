@@ -28,14 +28,14 @@ function App() {
           <div>Note:  Bullets change spacing depending on link; probably related to length of text.</div>
           <div>Note:  Link to 'Test', /profile?sort=name not functional.  Look into it.</div>
           <ul>
-            <li><Link to="/">Home</Link></li>
+            <li><Link to="/" >Home</Link></li>
             <li><Link to="/about">About</Link></li>
             <li><Link to="/contact">Contact</Link></li>
             <li><Link to={{ pathname: '/profile', search: '?sort=name' }}>Test</Link></li>
             <li><Link to="/users/123">User Profile Page</Link></li>
             <li>==============</li>
             <li><Link to="/blog">Blog List</Link></li>
-            {blogPosts.map((blogPost) => <li key={blogPost.id}><Link to={blogPost.slug}>{blogPost.title}</Link></li>)}
+            {blogPosts.map((blogPost) => <li key={blogPost.id}><Link to={`blog/${blogPost.slug}`}>{blogPost.title}</Link></li>)}
           </ul>
         </nav>
       </div>
@@ -70,7 +70,7 @@ function App() {
         <Route path="/profile?sort=name" element={<TestPage />} />
         <Route path="/users/:userId" element={<UserProfilePage />} />
         <Route path="/blog" element={<BlogList blogPosts={blogPosts}/>} />
-        <Route path="/blog/:blog" element={<Blog blogPosts={blogPosts}/>} />
+        <Route path="/blog/:id" element={<Blog blogPosts={blogPosts}/>} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
 
