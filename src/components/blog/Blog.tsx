@@ -1,5 +1,5 @@
 
-import { useParams, Link } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import type { BlogProps } from "../../types";
 
 export const Blog = ({ blogPosts }: BlogProps) => {
@@ -25,9 +25,15 @@ export const Blog = ({ blogPosts }: BlogProps) => {
     return <div>No blog available, as blog post list could not be loaded into Blog.tsx.</div>
   }
 
+  const filteredPosts = blogPosts.filter(blogPost => blogPost.id === id);
+
+  if (filteredPosts.length === 0) {
+    return <div>Post Not Found</div>
+  }
+
   return (
     <div>
-      {blogPosts.filter( blogPost => blogPost.id === id).map( filteredBlogPost => <div key={`blog-${filteredBlogPost.id}`}>
+      {filteredPosts.map( filteredBlogPost => <div key={`blog-${filteredBlogPost.id}`}>
         <h2>{filteredBlogPost.title}</h2>
         <div>{filteredBlogPost.content}</div>
       </div>)}

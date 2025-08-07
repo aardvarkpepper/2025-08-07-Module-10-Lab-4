@@ -35,7 +35,7 @@ function App() {
             <li><Link to="/users/123">User Profile Page</Link></li>
             <li>==============</li>
             <li><Link to="/blog">Blog List</Link></li>
-            {blogPosts.map((blogPost) => <li key={blogPost.id}><Link to={`blog/${blogPost.slug}`}>{blogPost.title}</Link></li>)}
+            {/* {blogPosts.map((blogPost) => <li key={blogPost.id}><Link to={`blog/${blogPost.slug}`}>{blogPost.title}</Link></li>)} */}
           </ul>
         </nav>
       </div>
@@ -69,7 +69,7 @@ function App() {
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/profile?sort=name" element={<TestPage />} />
         <Route path="/users/:userId" element={<UserProfilePage />} />
-        <Route path="/blog" element={<BlogList blogPosts={blogPosts}/>} />
+        <Route path="/blog/*" element={<BlogList blogPosts={blogPosts}/>} />
         <Route path="/blog/:id" element={<Blog blogPosts={blogPosts}/>} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>

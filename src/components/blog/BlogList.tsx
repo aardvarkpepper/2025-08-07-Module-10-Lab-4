@@ -1,5 +1,6 @@
-import { Link } from 'react-router-dom';
+import { Link, Routes, Route } from 'react-router-dom';
 import type { BlogListProps } from '../../types';
+import { Blog } from './Blog';
 
 // {
 //   id: `lkawe09sn`,
@@ -20,10 +21,13 @@ export const BlogList = ({ blogPosts }: BlogListProps) => {
       {blogPosts.map(blogPost => {
         return (
           <div key={blogPost.id}>
-            <Link to={`blog/${blogPost.id}`}>{blogPost.title } - Read More!</Link>
+            <Link to={`/blog/${blogPost.id}`}>{blogPost.title} - Read More!</Link>
           </div>
         );
       })}
+      {/* <Routes>
+        <Route path="/:id" element={<Blog blogPosts={blogPosts} />} />
+      </Routes> */}
     </div>
   )
 }
