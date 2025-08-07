@@ -4,7 +4,7 @@ Image source:  https://plaky.com/blog/programming-memes/
 
 ## Reflection
 
-Started the lab early, so had to figure out a bunch of things on my own.  Well, that's just how it goes, and it's not bad for all that.  Bit odd, the new pattern of sending the entire database to the rendering of a single item, but I don't see an alternative.
+Started the lab early, so had to figure out a bunch of things on my own.  Well, that's just how it goes, and it's not bad for all that.  Bit odd, the new pattern of sending the entire database to the rendering of a single item, but I think that's how it has to work.
 
 ## Resources
 
