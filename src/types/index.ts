@@ -20,10 +20,3 @@ export interface BlogProps {
 export interface BlogListProps {
   blogPosts: BlogList;
 }
-
-// export type FilterType = 'all' | 'active' | 'completed';
-
-// export interface FilterContextType {
-//   filter: FilterType;
-//   setFilter: (filter: FilterType) => void;
-// }

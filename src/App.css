@@ -2,6 +2,39 @@ body {
   font-size: 2rem;
 }
 
+li {
+  width: 200px;
+}
+
+.outercontainer {
+  min-width: 100vw;
+  min-height: 100vh;
+}
+
+.flexh {
+  display: flex;
+}
+
+.ai-center {
+  align-items: center;
+}
+
+.jc-spacebetween {
+  justify-content: space-between;
+}
+
+.jc-spacearound {
+  justify-content: space-around;
+}
+
+.nobullet {
+  list-style-type: none;
+}
+
+.width600 {
+  width: 1200px;
+}
+
 .dark {
   background-color: #000033;
   color: #FFFFDD;

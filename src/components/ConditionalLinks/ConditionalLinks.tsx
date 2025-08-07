@@ -7,7 +7,7 @@ export const ConditionalLinks = () => {
 
   return (
     <>
-      {isAuthenticated ? <li><Link to="/blog">Admin Page</Link></li> : null}
+      {isAuthenticated ? <li><Link to="/admin">Admin Page</Link></li> : null}
     </>
   )
 }

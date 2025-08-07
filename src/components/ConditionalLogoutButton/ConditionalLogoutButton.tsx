@@ -7,12 +7,6 @@ export const ConditionalLogoutButton = () => {
 
   return (
     <div>
-      <div>
-         Conditional Logout Button
-      </div>
-      <div>
-        Is Authenticated set to: {isAuthenticated ? 'true' : 'false'}
-      </div>
       {isAuthenticated ? <button onClick={logout}>Log Out</button> : null}
     </div>
   )
