@@ -70,7 +70,7 @@ function App() {
         <Route path="/profile?sort=name" element={<TestPage />} />
         <Route path="/users/:userId" element={<UserProfilePage />} />
         <Route path="/blog" element={<BlogList blogPosts={blogPosts}/>} />
-        <Route path="/blog/:blog" element={<Blog />} />
+        <Route path="/blog/:blog" element={<Blog blogPosts={blogPosts}/>} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
 

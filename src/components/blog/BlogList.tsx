@@ -16,11 +16,11 @@ export const BlogList = ({ blogPosts }: BlogListProps) => {
 
   return (
     <div>
+      <h2>Blog List</h2>
       {blogPosts.map(blogPost => {
         return (
-          <div>
-            <div key={blogPost.id}>{blogPost.title}</div>
-            <Link to={`blog/${blogPost.id}`}>Read More!</Link>
+          <div key={blogPost.id}>
+            <Link to={`blog/${blogPost.id}`}>{blogPost.title } - Read More!</Link>
           </div>
         );
       })}

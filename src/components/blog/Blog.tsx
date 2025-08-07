@@ -1,7 +1,8 @@
 
 import { useParams, Link } from "react-router-dom";
+import type { BlogProps } from "../../types";
 
-export const Blog = () => {
+export const Blog = ({ blogPosts }: BlogProps) => {
 
   /**
    * Blog.tsx:22 Uncaught ReferenceError: id is not defined
